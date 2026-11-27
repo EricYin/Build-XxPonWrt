@@ -767,7 +767,7 @@ new file mode 100644
 index 0000000000..f884fd528b
 --- /dev/null
 +++ b/target/linux/airoha/patches-6.18/990-01-net-ethernet-share-mtk-wed-ops-and-private-header.patch
-@@ -0,0 +1,589 @@
+@@ -0,0 +1,593 @@
 +--- a/drivers/net/ethernet/Kconfig
 ++++ b/drivers/net/ethernet/Kconfig
 +@@ -15,6 +15,9 @@ if ETHERNET
@@ -810,7 +810,7 @@ index 0000000000..f884fd528b
 + obj-$(CONFIG_NET_MEDIATEK_STAR_EMAC) += mtk_star_emac.o
 +--- a/drivers/net/ethernet/mediatek/mtk_wed.c
 ++++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-+@@ -2774,31 +2774,32 @@ mtk_wed_setup_tc(struct mtk_wed_device *
++@@ -2774,33 +2774,34 @@ mtk_wed_setup_tc(struct mtk_wed_device *
 + 	}
 + }
 + 
@@ -834,6 +834,8 @@ index 0000000000..f884fd528b
 ++	.rro_rx_ring_setup = mtk_wed_rro_rx_ring_setup,
 ++	.msdu_pg_rx_ring_setup = mtk_wed_msdu_pg_rx_ring_setup,
 ++	.ind_rx_ring_setup = mtk_wed_ind_rx_ring_setup,
+++	.flow_flush = mtk_wed_flow_flush,
+++	.flow_idle = mtk_wed_flow_idle,
 ++};
 ++
 + void mtk_wed_add_hw(struct device_node *np, struct mtk_eth *eth,
@@ -860,6 +862,8 @@ index 0000000000..f884fd528b
 +-		.rro_rx_ring_setup = mtk_wed_rro_rx_ring_setup,
 +-		.msdu_pg_rx_ring_setup = mtk_wed_msdu_pg_rx_ring_setup,
 +-		.ind_rx_ring_setup = mtk_wed_ind_rx_ring_setup,
++-		.flow_flush = mtk_wed_flow_flush,
++-		.flow_idle = mtk_wed_flow_idle,
 +-	};
 + 	struct device_node *eth_np = eth->dev->of_node;
 + 	struct platform_device *pdev;
